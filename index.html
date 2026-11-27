@@ -538,6 +538,108 @@
         }
         .gallery-card-caption { padding: 8px; font-size: 0.85rem; text-align: center; }
 
+        /* 로드아웃 덱 위젯 스타일 */
+        .wiki-loadout-container {
+            margin: 20px 0;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 16px;
+            background: rgba(12, 14, 20, 0.65);
+            max-width: 520px;
+        }
+
+        .loadout-tabs {
+            display: flex;
+            gap: 14px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.14);
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+        }
+
+        .loadout-tab-btn {
+            background: none;
+            border: none;
+            color: var(--text-color);
+            font-size: 0.95rem;
+            font-weight: bold;
+            padding: 8px 6px;
+            cursor: pointer;
+            opacity: 0.6;
+            position: relative;
+            bottom: -2px;
+            border-bottom: 3px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .loadout-tab-btn.active {
+            opacity: 1;
+            border-bottom-color: var(--tab-active-border);
+        }
+
+        .loadout-subtitle {
+            font-size: 1.05rem;
+            font-weight: 800;
+            margin-bottom: 12px;
+            letter-spacing: -0.3px;
+        }
+
+        .loadout-units-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .loadout-unit-slot {
+            aspect-ratio: 16 / 10;
+            border-radius: 12px;
+            border: 2px solid #2589ff;
+            background: rgba(15, 25, 45, 0.7);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 8px rgba(37, 137, 255, 0.25);
+        }
+
+        .loadout-unit-slot img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .loadout-empty-slot {
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .loadout-bases-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .loadout-base-slot {
+            aspect-ratio: 1 / 1.05;
+            border-radius: 12px;
+            border: 2px solid #2589ff;
+            background: rgba(15, 25, 45, 0.7);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 10px rgba(37, 137, 255, 0.25);
+        }
+
+        .loadout-base-slot img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
         .sub-docs-box, .toc-box {
             border: 2px solid var(--border-color);
             background: rgba(255,255,255,0.03);
@@ -1024,7 +1126,13 @@
                 • <strong>🖼️ 갤러리 작성 예시:</strong><br>
                 <code>[갤러리: 탭이름]</code><br>
                 <code>| https://이미지주소.png | 이미지 설명 문구 |</code><br>
-                <code>[갤러리끝]</code>
+                <code>[갤러리끝]</code><br>
+                • <strong>🎴 로드아웃 작성 예시:</strong><br>
+                <code>[로드아웃]</code><br>
+                <code>[덱: 1 Star | 1 Star (Gachaless)]</code><br>
+                <code>유닛: 링크1, 링크2, 링크3, 링크4, 링크5, 링크6, 링크7, 링크8</code><br>
+                <code>베이스: 베이스링크1, 베이스링크2</code><br>
+                <code>[로드아웃끝]</code>
             </div>
 
             <div>
@@ -1036,6 +1144,7 @@
                     <button type="button" onclick="insertFormat('> ', '')">💬 대사창</button>
                     <button type="button" onclick="insertSpecTableTemplate()">📊 스펙 표 삽입</button>
                     <button type="button" onclick="insertGalleryTemplate()">🖼️ 갤러리 삽입</button>
+                    <button type="button" onclick="insertLoadoutTemplate()">🎴 로드아웃 삽입</button>
                 </div>
 
                 <textarea id="doc-content" placeholder="내용을 입력하세요."></textarea>
@@ -1402,6 +1511,13 @@
             insertFormat(template, '');
         };
 
+        window.insertLoadoutTemplate = function() {
+            const placeholder = 'https://via.placeholder.com/120x80';
+            const basePlaceholder = 'https://via.placeholder.com/220x220';
+            const template = `\n[로드아웃]\n[덱: 1 Star | 1 Star (Gachaless)]\n유닛: ${placeholder}, ${placeholder}, ${placeholder}, ${placeholder}, ${placeholder}, ${placeholder}, ${placeholder}, ${placeholder}\n베이스: ${basePlaceholder}, ${basePlaceholder}\n\n[덱: 3 Stars | 3 Stars]\n유닛: ${placeholder}, ${placeholder}, ${placeholder}, ${placeholder}, ${placeholder}, ${placeholder}, ${placeholder}, ${placeholder}\n베이스: ${basePlaceholder}, ${basePlaceholder}\n[로드아웃끝]\n`;
+            insertFormat(template, '');
+        };
+
         window.renderDocList = function() {
             const listEl = document.getElementById('docList');
             const keyword = document.getElementById('doc-search-input').value.toLowerCase().trim();
@@ -1739,8 +1855,81 @@
             let specTableTitle = "";
             let specTableRows = [];
 
+            let inLoadout = false;
+            let loadoutDecks = [];
+            let currentDeck = null;
+
+            function splitMediaUrls(rawStr) {
+                return rawStr
+                    .split(/[,\n]/)
+                    .map(s => s.trim())
+                    .filter(Boolean);
+            }
+
             lines.forEach(line => {
                 const trimmed = line.trim();
+
+                // 로드아웃 파싱
+                if (trimmed === '[로드아웃]') {
+                    inLoadout = true;
+                    loadoutDecks = [];
+                    currentDeck = null;
+                    return;
+                }
+
+                if (trimmed === '[로드아웃끝]') {
+                    if (inLoadout) {
+                        if (currentDeck) loadoutDecks.push(currentDeck);
+                        renderLoadoutComponent(getCurrentTarget(), loadoutDecks);
+                    }
+                    inLoadout = false;
+                    loadoutDecks = [];
+                    currentDeck = null;
+                    return;
+                }
+
+                if (inLoadout) {
+                    const deckMatch = trimmed.match(/^\[덱:\s*(.*?)\]$/);
+                    if (deckMatch) {
+                        if (currentDeck) loadoutDecks.push(currentDeck);
+                        const parts = deckMatch[1].split('|').map(p => p.trim());
+                        const tabName = parts[0] || `Deck ${loadoutDecks.length + 1}`;
+                        const subtitle = parts[1] || tabName;
+                        currentDeck = {
+                            tab: tabName,
+                            subtitle: subtitle,
+                            units: [],
+                            bases: []
+                        };
+                        return;
+                    }
+
+                    if (!currentDeck) {
+                        currentDeck = {
+                            tab: 'Deck 1',
+                            subtitle: 'Deck 1',
+                            units: [],
+                            bases: []
+                        };
+                    }
+
+                    const unitMatch = trimmed.match(/^(?:유닛|로드아웃|슬롯)\s*:\s*(.*)$/i);
+                    if (unitMatch) {
+                        currentDeck.units.push(...splitMediaUrls(unitMatch[1]));
+                        return;
+                    }
+
+                    const baseMatch = trimmed.match(/^(?:베이스|기지)\s*:\s*(.*)$/i);
+                    if (baseMatch) {
+                        currentDeck.bases.push(...splitMediaUrls(baseMatch[1]));
+                        return;
+                    }
+
+                    if (trimmed !== '') {
+                        currentDeck.units.push(...splitMediaUrls(trimmed));
+                    }
+                    return;
+                }
 
                 // 갤러리 파싱
                 const galStartMatch = trimmed.match(/^\[갤러리:\s*(.*?)\]$/);
@@ -1881,6 +2070,95 @@
             } else {
                 tocBox.style.display = 'none';
             }
+        }
+
+        function renderLoadoutComponent(container, decks) {
+            if (!decks || decks.length === 0) return;
+
+            const box = document.createElement('div');
+            box.className = 'wiki-loadout-container';
+            box.onclick = (e) => e.stopPropagation();
+
+            const tabsDiv = document.createElement('div');
+            tabsDiv.className = 'loadout-tabs';
+
+            const subtitleEl = document.createElement('div');
+            subtitleEl.className = 'loadout-subtitle';
+
+            const unitsGrid = document.createElement('div');
+            unitsGrid.className = 'loadout-units-grid';
+
+            const basesGrid = document.createElement('div');
+            basesGrid.className = 'loadout-bases-grid';
+
+            function selectDeck(index) {
+                const deck = decks[index];
+                if (!deck) return;
+
+                tabsDiv.querySelectorAll('.loadout-tab-btn').forEach((btn, idx) => {
+                    btn.classList.toggle('active', idx === index);
+                });
+
+                subtitleEl.textContent = deck.subtitle || deck.tab;
+
+                unitsGrid.innerHTML = '';
+                for (let i = 0; i < 8; i++) {
+                    const slot = document.createElement('div');
+                    slot.className = 'loadout-unit-slot';
+                    const url = deck.units[i];
+                    if (url) {
+                        const img = document.createElement('img');
+                        img.src = url;
+                        img.alt = `유닛 ${i + 1}`;
+                        img.onerror = function() { this.src = 'https://via.placeholder.com/120x80?text=No+Image'; };
+                        slot.appendChild(img);
+                    } else {
+                        const empty = document.createElement('div');
+                        empty.className = 'loadout-empty-slot';
+                        slot.appendChild(empty);
+                    }
+                    unitsGrid.appendChild(slot);
+                }
+
+                basesGrid.innerHTML = '';
+                for (let i = 0; i < 2; i++) {
+                    const bSlot = document.createElement('div');
+                    bSlot.className = 'loadout-base-slot';
+                    const url = deck.bases[i];
+                    if (url) {
+                        const img = document.createElement('img');
+                        img.src = url;
+                        img.alt = `베이스 ${i + 1}`;
+                        img.onerror = function() { this.src = 'https://via.placeholder.com/220x220?text=No+Base'; };
+                        bSlot.appendChild(img);
+                    } else {
+                        const empty = document.createElement('div');
+                        empty.className = 'loadout-empty-slot';
+                        bSlot.appendChild(empty);
+                    }
+                    basesGrid.appendChild(bSlot);
+                }
+            }
+
+            decks.forEach((deck, index) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'loadout-tab-btn' + (index === 0 ? ' active' : '');
+                btn.textContent = deck.tab;
+                btn.onclick = (e) => {
+                    e.stopPropagation();
+                    selectDeck(index);
+                };
+                tabsDiv.appendChild(btn);
+            });
+
+            box.appendChild(tabsDiv);
+            box.appendChild(subtitleEl);
+            box.appendChild(unitsGrid);
+            box.appendChild(basesGrid);
+            container.appendChild(box);
+
+            selectDeck(0);
         }
 
         function renderInlineSpecTable(container, title, rows) {
