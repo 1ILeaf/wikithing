@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>트러스티드 위키</title>
+    <title>Perpetuity Wiki</title>
     <style>
         :root {
             --theme-h: 220;
@@ -87,16 +87,19 @@
 
         .sidebar-logo {
             max-width: 100%;
+            max-height: 76px;
+            width: auto;
             height: auto;
             margin-bottom: 12px;
             display: block;
             margin-left: auto;
             margin-right: auto;
+            object-fit: contain;
         }
 
         .sidebar-header h1 {
             font-size: 1.3rem;
-            margin-bottom: 12px;
+            margin-bottom: 4px;
             letter-spacing: -0.5px;
         }
 
@@ -164,6 +167,67 @@
             overflow-y: auto;
             position: relative;
             width: 100%;
+        }
+
+        /* 초기 메인 화면 (중앙 로고 + 환영 인사) */
+        #home-mode {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            min-height: calc(100vh - 100px);
+            padding: 30px 20px;
+            gap: 18px;
+            position: relative;
+        }
+
+        .home-hero-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            padding: 36px 40px;
+            border-radius: 16px;
+            border: 2px solid var(--border-color);
+            background: rgba(20, 20, 25, 0.72);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 10px 36px rgba(0, 0, 0, 0.35);
+            max-width: 560px;
+            width: 100%;
+        }
+
+        .home-logo {
+            max-width: 340px;
+            width: 85%;
+            height: auto;
+            object-fit: contain;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .home-welcome-text {
+            font-size: 1.35rem;
+            font-weight: 800;
+            letter-spacing: -0.3px;
+            color: var(--text-color);
+        }
+
+        .home-sub-text {
+            font-size: 0.9rem;
+            opacity: 0.75;
+        }
+
+        .home-bottom-bar {
+            position: fixed;
+            bottom: 16px;
+            right: 24px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 15;
         }
 
         #mobile-top-bar {
@@ -986,6 +1050,8 @@
             #main-content { padding: 12px; }
             .wiki-layout { flex-direction: column-reverse; }
             .wiki-sidebar-right { width: 100%; position: static; }
+            .home-hero-card { padding: 28px 20px; }
+            .home-welcome-text { font-size: 1.15rem; }
         }
     </style>
 </head>
@@ -995,8 +1061,8 @@
 
     <div id="sidebar">
         <div class="sidebar-header">
-            <img src="https://drive.google.com/thumbnail?id=1jT0S-FECAhLKet--a1V-zCbfw2ho8kEy&sz=w1000" alt="Logo" class="sidebar-logo">
-            <h1>트러스티드 위키</h1>
+            <img id="sidebar-logo-img" src="https://drive.google.com/thumbnail?id=1jT0S-FECAhLKet--a1V-zCbfw2ho8kEy&sz=w1000" alt="Perpetuity Wiki Logo" class="sidebar-logo">
+            <h1>Perpetuity Wiki</h1>
         </div>
 
         <div class="auth-section">
@@ -1034,7 +1100,21 @@
     <div id="main-content">
         <div id="mobile-top-bar">
             <button id="sidebar-toggle" onclick="toggleSidebar()">☰</button>
-            <span style="font-weight: bold;">트러스티드 위키</span>
+            <span style="font-weight: bold;">Perpetuity Wiki</span>
+        </div>
+
+        <!-- 초기 메인 화면 -->
+        <div id="home-mode">
+            <div class="home-hero-card">
+                <img id="home-logo-img" src="https://drive.google.com/thumbnail?id=1jT0S-FECAhLKet--a1V-zCbfw2ho8kEy&sz=w1000" alt="Perpetuity Wiki" class="home-logo">
+                <div id="home-welcome-text" class="home-welcome-text">환영합니다 방문자님!</div>
+                <div id="home-sub-text" class="home-sub-text">왼쪽 목록에서 문서를 선택하거나 새 문서를 만들어보세요.</div>
+            </div>
+
+            <div class="home-bottom-bar">
+                <div class="doc-master-badge">최고권력자 : ILeaf</div>
+                <button class="settings-btn" onclick="openSettingsModal()">⚙️ 설정</button>
+            </div>
         </div>
 
         <!-- 보기 모드 -->
@@ -1107,7 +1187,7 @@
         </div>
 
         <!-- 수정/작성 모드 -->
-        <div id="edit-mode" class="editor-container">
+        <div id="edit-mode" class="editor-container" style="display: none;">
             <input type="text" id="doc-title" placeholder="문서 제목">
             <input type="text" id="doc-sub-author" placeholder="서브 작성자 닉네임 (수정 권한 부여)">
 
@@ -1267,6 +1347,9 @@
             reauthenticateWithCredential 
         } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
 
+        // 새 로고 이미지 URL (필요시 업로드한 이미지 링크로 교체 가능)
+        const PERPETUITY_LOGO_URL = "https://drive.google.com/thumbnail?id=1jT0S-FECAhLKet--a1V-zCbfw2ho8kEy&sz=w1000";
+
         const firebaseConfig = {
             apiKey: "AIzaSyCkfqE1nCfAaUiv2jjGBXSbBZgE2ix1PmY",
             authDomain: "trustedwiki-c1d20.firebaseapp.com",
@@ -1290,8 +1373,26 @@
         let currentUser = null;
 
         document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('sidebar-logo-img').src = PERPETUITY_LOGO_URL;
+            document.getElementById('home-logo-img').src = PERPETUITY_LOGO_URL;
             loadSavedTheme();
+            updateHomeWelcome();
         });
+
+        function updateHomeWelcome() {
+            const welcomeEl = document.getElementById('home-welcome-text');
+            const subEl = document.getElementById('home-sub-text');
+            if (!welcomeEl) return;
+
+            if (currentUser) {
+                const userName = currentUser.displayName || "사용자";
+                welcomeEl.textContent = `환영합니다 ${userName}님!`;
+                if (subEl) subEl.textContent = "Perpetuity Wiki에 오신 것을 환영합니다. 문서를 선택하거나 새 문서를 작성해보세요.";
+            } else {
+                welcomeEl.textContent = "환영합니다 방문자님!";
+                if (subEl) subEl.textContent = "왼쪽에서 로그인하거나 문서를 둘러보세요.";
+            }
+        }
 
         function loadSavedTheme() {
             const savedH = localStorage.getItem('wiki_theme_h');
@@ -1348,6 +1449,7 @@
                 document.getElementById('auth-password').value = '';
                 if (pinBox) pinBox.style.display = 'none';
             }
+            updateHomeWelcome();
             if (currentDocId) loadComments(currentDocId);
         });
 
@@ -1360,6 +1462,7 @@
             try {
                 const res = await createUserWithEmailAndPassword(auth, nameToEmail(name), password);
                 await updateProfile(res.user, { displayName: name });
+                updateHomeWelcome();
                 alert('회원가입 완료!');
             } catch (err) {
                 alert('회원가입 실패: ' + err.message);
@@ -1589,6 +1692,7 @@
         };
 
         function openEditor(id = null) {
+            document.getElementById('home-mode').style.display = 'none';
             document.getElementById('view-mode').style.display = 'none';
             document.getElementById('edit-mode').style.display = 'flex';
             document.getElementById('infobox-rows-container').innerHTML = '';
@@ -1675,6 +1779,7 @@
             const doc = documents.find(d => d.id === id);
             if (!doc) return;
 
+            document.getElementById('home-mode').style.display = 'none';
             document.getElementById('edit-mode').style.display = 'none';
             document.getElementById('view-mode').style.display = 'flex';
             document.getElementById('view-title').innerText = (doc.isPinned ? "📌 " : "") + doc.title;
@@ -2250,7 +2355,11 @@
 
         window.cancelEdit = function() {
             if (currentDocId) openView(currentDocId);
-            else document.getElementById('edit-mode').style.display = 'none';
+            else {
+                document.getElementById('edit-mode').style.display = 'none';
+                document.getElementById('view-mode').style.display = 'none';
+                document.getElementById('home-mode').style.display = 'flex';
+            }
         };
 
         async function verifyUserAuthority(doc) {
@@ -2298,6 +2407,7 @@
                     remove(ref(db, 'wiki_documents/' + currentDocId)).then(() => {
                         currentDocId = null;
                         document.getElementById('view-mode').style.display = 'none';
+                        document.getElementById('home-mode').style.display = 'flex';
                     });
                 }
             }
