@@ -1061,7 +1061,7 @@
 
     <div id="sidebar">
         <div class="sidebar-header">
-            <img id="sidebar-logo-img" src="https://ibb.co/k2W7nk0Z" alt="Perpetuity Wiki Logo" class="sidebar-logo">
+            <img id="sidebar-logo-img" src="https://i.ibb.co/1GwgVhKc/logo.png" alt="Perpetuity Wiki Logo" class="sidebar-logo">
             <h1>Perpetuity Wiki</h1>
         </div>
 
@@ -1106,7 +1106,7 @@
         <!-- 초기 메인 화면 -->
         <div id="home-mode">
             <div class="home-hero-card">
-                <img id="home-logo-img" src="https://ibb.co/k2W7nk0Z" alt="Perpetuity Wiki" class="home-logo">
+                <img id="home-logo-img" src="https://i.ibb.co/1GwgVhKc/logo.png" alt="Perpetuity Wiki" class="home-logo">
                 <div id="home-welcome-text" class="home-welcome-text">환영합니다 방문자님!</div>
                 <div id="home-sub-text" class="home-sub-text">왼쪽 목록에서 문서를 선택하거나 새 문서를 만들어보세요.</div>
             </div>
@@ -1347,7 +1347,7 @@
             reauthenticateWithCredential 
         } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
 
-        const PERPETUITY_LOGO_URL = "https://ibb.co/k2W7nk0Z";
+        const PERPETUITY_LOGO_URL = "https://i.ibb.co/1GwgVhKc/logo.png";
 
         const firebaseConfig = {
             apiKey: "AIzaSyCkfqE1nCfAaUiv2jjGBXSbBZgE2ix1PmY",
@@ -1386,10 +1386,10 @@
             if (currentUser) {
                 const userName = currentUser.displayName || "사용자";
                 welcomeEl.textContent = `환영합니다 ${userName}님!`;
-                if (subEl) subEl.textContent = "Perpetuity Wiki에 오신 것을 환영합니다. 문서를 선택하거나 새 문서를 작성해보세요.";
+                if (subEl) subEl.textContent = "환영합니다 손님, 이곳은 도서관. 부디 당신의 책을 찾으실 수 있기를.";
             } else {
-                welcomeEl.textContent = "환영합니다 방문자님!";
-                if (subEl) subEl.textContent = "왼쪽에서 로그인하거나 문서를 둘러보세요.";
+                welcomeEl.textContent = "어서와라";
+                if (subEl) subEl.textContent = "나의 소울 소사이어티에";
             }
         }
 
