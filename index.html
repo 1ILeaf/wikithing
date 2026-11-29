@@ -1061,7 +1061,7 @@
 
     <div id="sidebar">
         <div class="sidebar-header">
-            <img id="sidebar-logo-img" src="https://drive.google.com/thumbnail?id=1jT0S-FECAhLKet--a1V-zCbfw2ho8kEy&sz=w1000" alt="Perpetuity Wiki Logo" class="sidebar-logo">
+            <img id="sidebar-logo-img" src="https://ibb.co/k2W7nk0Z" alt="Perpetuity Wiki Logo" class="sidebar-logo">
             <h1>Perpetuity Wiki</h1>
         </div>
 
@@ -1106,7 +1106,7 @@
         <!-- 초기 메인 화면 -->
         <div id="home-mode">
             <div class="home-hero-card">
-                <img id="home-logo-img" src="https://drive.google.com/thumbnail?id=1jT0S-FECAhLKet--a1V-zCbfw2ho8kEy&sz=w1000" alt="Perpetuity Wiki" class="home-logo">
+                <img id="home-logo-img" src="https://ibb.co/k2W7nk0Z" alt="Perpetuity Wiki" class="home-logo">
                 <div id="home-welcome-text" class="home-welcome-text">환영합니다 방문자님!</div>
                 <div id="home-sub-text" class="home-sub-text">왼쪽 목록에서 문서를 선택하거나 새 문서를 만들어보세요.</div>
             </div>
@@ -1347,8 +1347,7 @@
             reauthenticateWithCredential 
         } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
 
-        // 새 로고 이미지 URL (필요시 업로드한 이미지 링크로 교체 가능)
-        const PERPETUITY_LOGO_URL = "https://drive.google.com/thumbnail?id=1jT0S-FECAhLKet--a1V-zCbfw2ho8kEy&sz=w1000";
+        const PERPETUITY_LOGO_URL = "https://ibb.co/k2W7nk0Z";
 
         const firebaseConfig = {
             apiKey: "AIzaSyCkfqE1nCfAaUiv2jjGBXSbBZgE2ix1PmY",
@@ -1931,7 +1930,6 @@
             contentEl.innerHTML = '';
             tocList.innerHTML = '';
             
-            // 기본 상태: 완전히 접힘
             tocBox.classList.add('collapsed');
             document.getElementById('toc-toggle-icon').innerText = '▶';
 
@@ -1974,7 +1972,6 @@
             lines.forEach(line => {
                 const trimmed = line.trim();
 
-                // 로드아웃 파싱
                 if (trimmed === '[로드아웃]') {
                     inLoadout = true;
                     loadoutDecks = [];
@@ -2036,7 +2033,6 @@
                     return;
                 }
 
-                // 갤러리 파싱
                 const galStartMatch = trimmed.match(/^\[갤러리:\s*(.*?)\]$/);
                 if (galStartMatch) {
                     inGallery = true;
@@ -2060,7 +2056,6 @@
                     return;
                 }
 
-                // 표 파싱
                 const tableStartMatch = trimmed.match(/^\[표:\s*(.*?)\]$/);
                 if (tableStartMatch) {
                     inSpecTable = true;
@@ -2081,7 +2076,6 @@
                     return;
                 }
 
-                // 헤더 파싱
                 const subHeadingMatch = trimmed.match(/^===\s*(.*?)\s*===$/);
                 const mainHeadingMatch = trimmed.match(/^==\s*(.*?)\s*==$/);
 
@@ -2163,7 +2157,6 @@
                 }
             });
 
-            // 목차 렌더링
             if (tocItems.length > 0) {
                 tocBox.style.display = 'block';
                 tocItems.forEach(item => {
