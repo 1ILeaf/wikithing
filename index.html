@@ -1385,8 +1385,8 @@
 
             if (currentUser) {
                 const userName = currentUser.displayName || "사용자";
-                welcomeEl.textContent = `환영합니다 ${userName}님!`;
-                if (subEl) subEl.textContent = "환영합니다 손님, 이곳은 도서관. 부디 당신의 책을 찾으실 수 있기를.";
+                welcomeEl.textContent = `환영합니다 ${userName}님.`;
+                if (subEl) subEl.textContent = "이곳은 도서관. 부디 당신의 책을 찾으실 수 있기를.";
             } else {
                 welcomeEl.textContent = "어서와라";
                 if (subEl) subEl.textContent = "나의 소울 소사이어티에";
