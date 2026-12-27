@@ -1189,7 +1189,7 @@
         <!-- 수정/작성 모드 -->
         <div id="edit-mode" class="editor-container" style="display: none;">
             <input type="text" id="doc-title" placeholder="문서 제목">
-            <input type="text" id="doc-sub-author" placeholder="서브 작성자 닉네임 (수정 권한 부여)">
+            <input type="text" id="doc-sub-author" placeholder="서브 작성자 닉네임 (쉼표로 구분, 예: 닉네임1, 닉네임2)">
 
             <div class="guide-box">
                 <strong>📝 문법 작성 가이드</strong><br>
@@ -1370,6 +1370,17 @@
         let editingParentId = null;
         let tempInfoboxImg = "";
         let currentUser = null;
+
+        function parseSubAuthors(subAuthor) {
+            if (!subAuthor) return [];
+            if (Array.isArray(subAuthor)) {
+                return subAuthor.map(name => String(name).trim()).filter(Boolean);
+            }
+            return String(subAuthor)
+                .split(',')
+                .map(name => name.trim())
+                .filter(Boolean);
+        }
 
         document.addEventListener('DOMContentLoaded', () => {
             document.getElementById('sidebar-logo-img').src = PERPETUITY_LOGO_URL;
@@ -1706,7 +1717,7 @@
                 currentDocId = doc.id;
                 editingParentId = doc.parentId || null;
                 document.getElementById('doc-title').value = doc.title;
-                document.getElementById('doc-sub-author').value = doc.subAuthor || '';
+                document.getElementById('doc-sub-author').value = parseSubAuthors(doc.subAuthor).join(', ');
                 document.getElementById('doc-content').value = doc.content;
                 document.getElementById('doc-is-pinned').checked = !!doc.isPinned;
                 tempInfoboxImg = doc.infoboxImg || "";
@@ -1733,7 +1744,8 @@
             if (!currentUser) return alert('로그인 후 이용 가능합니다.');
 
             const title = document.getElementById('doc-title').value.trim();
-            const subAuthor = document.getElementById('doc-sub-author').value.trim();
+            const subAuthorList = parseSubAuthors(document.getElementById('doc-sub-author').value);
+            const subAuthor = subAuthorList.join(', ');
             const content = document.getElementById('doc-content').value;
             
             const docId = currentDocId || Date.now().toString();
@@ -1764,7 +1776,7 @@
                 infoboxData,
                 author: existingDoc ? existingDoc.author : (currentUser.displayName || "익명"),
                 authorUid: existingDoc ? existingDoc.authorUid : currentUser.uid,
-                subAuthor: subAuthor || ""
+                subAuthor: subAuthor
             };
 
             set(ref(db, 'wiki_documents/' + docId), docData).then(() => {
@@ -1783,8 +1795,9 @@
             document.getElementById('view-mode').style.display = 'flex';
             document.getElementById('view-title').innerText = (doc.isPinned ? "📌 " : "") + doc.title;
 
+            const subAuthorList = parseSubAuthors(doc.subAuthor);
             let authorText = `작성자: ${doc.author || '익명'}`;
-            if (doc.subAuthor) authorText += `<br>서브 작성자: ${doc.subAuthor}`;
+            if (subAuthorList.length > 0) authorText += `<br>서브 작성자: ${subAuthorList.join(', ')}`;
             document.getElementById('doc-author').innerHTML = authorText;
 
             const pathEl = document.getElementById('parent-path');
@@ -2359,8 +2372,10 @@
             if (!currentUser) return alert('로그인이 필요합니다.'), false;
             if (isMasterUser()) return true;
 
+            const currentNick = (currentUser.displayName || '').trim();
             const isOriginalAuthor = doc.authorUid && currentUser.uid === doc.authorUid;
-            const isSubAuthor = doc.subAuthor && currentUser.displayName === doc.subAuthor;
+            const subAuthorList = parseSubAuthors(doc.subAuthor);
+            const isSubAuthor = currentNick !== '' && subAuthorList.includes(currentNick);
 
             if (!isOriginalAuthor && !isSubAuthor) {
                 alert('이 문서를 수정/삭제할 권한이 없습니다.');
@@ -2408,3 +2423,4 @@
     </script>
 </body>
 </html>
+```[cite: 1]
