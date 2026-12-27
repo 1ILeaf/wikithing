@@ -52,7 +52,6 @@
             color: var(--text-color);
             display: flex;
             height: 100vh;
-            height: 100dvh;
             overflow: hidden;
             position: relative;
             transition: background-color 0.3s ease, background-image 0.3s ease;
@@ -73,7 +72,7 @@
             border-right: 2px solid var(--border-color);
             display: flex;
             flex-direction: column;
-            background: rgba(15, 15, 20, 0.92);
+            background: rgba(15, 15, 20, 0.85);
             backdrop-filter: blur(10px);
             transition: all 0.3s ease;
             z-index: 20;
@@ -166,10 +165,8 @@
             flex-direction: column;
             padding: 20px;
             overflow-y: auto;
-            overflow-x: hidden;
             position: relative;
             width: 100%;
-            min-width: 0;
         }
 
         /* 초기 메인 화면 (중앙 로고 + 환영 인사) */
@@ -236,14 +233,14 @@
         #mobile-top-bar {
             display: none;
             align-items: center;
-            gap: 12px;
-            margin-bottom: 12px;
-            border: 1px solid var(--border-color);
-            background: rgba(15, 15, 20, 0.85);
-            backdrop-filter: blur(8px);
-            padding: 10px 12px;
-            border-radius: 8px;
-            flex-shrink: 0;
+            gap: 10px;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-color);
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(5px);
+            padding: 10px;
+            border-radius: 6px;
         }
 
         #sidebar-toggle {
@@ -251,10 +248,9 @@
             color: var(--text-color);
             border: 1px solid var(--border-color);
             padding: 6px 12px;
-            border-radius: 6px;
-            font-size: 1.15rem;
+            border-radius: 4px;
+            font-size: 1.2rem;
             cursor: pointer;
-            line-height: 1;
         }
 
         .btn {
@@ -287,8 +283,7 @@
             padding: 12px 20px;
             border-bottom: 1px solid var(--border-color);
             cursor: pointer;
-            word-break: keep-all;
-            overflow-wrap: anywhere;
+            word-break: break-all;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -297,7 +292,7 @@
         .doc-item.sub-item {
             padding-left: 35px;
             font-size: 0.9rem;
-            opacity: 0.85;
+            opacity: 0.8;
         }
 
         .doc-item:hover, .doc-item.active {
@@ -314,7 +309,6 @@
             max-width: 950px;
             width: 100%;
             margin: 0 auto;
-            min-width: 0;
         }
 
         input[type="text"] {
@@ -336,7 +330,6 @@
             border-radius: 6px;
             font-size: 0.85rem;
             line-height: 1.6;
-            overflow-wrap: anywhere;
         }
 
         .guide-box code {
@@ -366,7 +359,6 @@
             font-weight: bold;
             cursor: pointer;
             border-radius: 4px;
-            font-size: 0.85rem;
         }
 
         textarea#doc-content {
@@ -408,7 +400,7 @@
             display: flex;
             gap: 10px;
             flex-wrap: wrap;
-            margin-top: 4px;
+            margin-top: 15px;
         }
 
         .controls .btn { width: auto; flex: 1; }
@@ -416,61 +408,26 @@
         .doc-card {
             border: 2px solid var(--border-color);
             padding: 20px;
-            padding-bottom: 58px;
-            border-radius: 10px;
+            padding-bottom: 55px;
+            border-radius: 8px;
             position: relative;
             min-height: 400px;
-            background-color: rgba(20, 20, 25, 0.82);
+            background-color: rgba(20, 20, 25, 0.8);
             backdrop-filter: blur(12px);
             box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
-            min-width: 0;
-        }
-
-        /* PC/모바일 공통으로 겹침 없애는 헤더 구조 */
-        .doc-header-bar {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            gap: 16px;
-            border-bottom: 2px solid var(--border-color);
-            padding-bottom: 12px;
-        }
-
-        .doc-title-group {
-            flex: 1;
-            min-width: 0;
-        }
-
-        .parent-path {
-            font-size: 0.85rem;
-            color: var(--tab-active-border);
-            cursor: pointer;
-            margin-bottom: 4px;
-            display: inline-block;
-        }
-        .parent-path:hover { text-decoration: underline; }
-
-        .doc-view-title {
-            font-size: 1.95rem;
-            line-height: 1.25;
-            word-break: keep-all;
-            overflow-wrap: anywhere;
-            margin: 0;
         }
 
         .doc-author-badge {
-            font-size: 0.78rem;
-            opacity: 0.9;
-            background: rgba(255, 255, 255, 0.06);
-            padding: 6px 10px;
-            border-radius: 6px;
+            position: absolute;
+            top: 15px; right: 20px;
+            font-size: 11px;
+            opacity: 0.8;
+            background: rgba(255, 255, 255, 0.08);
+            padding: 4px 8px;
+            border-radius: 4px;
             border: 1px solid var(--border-color);
             text-align: right;
-            line-height: 1.45;
-            max-width: 280px;
-            flex-shrink: 0;
-            word-break: keep-all;
-            overflow-wrap: anywhere;
+            line-height: 1.4;
         }
 
         .doc-bottom-bar {
@@ -504,21 +461,26 @@
             font-weight: bold;
         }
 
+        .doc-view-title {
+            font-size: 2rem;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 10px;
+            word-break: break-all;
+            padding-right: 140px;
+        }
+
         .wiki-layout {
             display: flex;
             gap: 20px;
             align-items: flex-start;
             margin-top: 15px;
-            min-width: 0;
         }
 
         .wiki-content-area {
             flex: 1;
             position: relative;
-            min-height: 200px;
+            min-height: 300px;
             width: 100%;
-            min-width: 0;
-            overflow-wrap: anywhere;
         }
 
         .wiki-sidebar-right {
@@ -538,22 +500,18 @@
             border: 2px solid var(--border-color);
             background: rgba(255,255,255,0.03);
             font-size: 0.9rem;
-            table-layout: auto;
         }
 
         .infobox-table th, .infobox-table td {
             border: 1px solid var(--border-color);
-            padding: 8px 10px;
+            padding: 8px;
             text-align: center;
-            vertical-align: middle;
-            word-break: keep-all;
-            overflow-wrap: anywhere;
         }
 
         .infobox-header {
             background: var(--accent-color);
             text-align: center !important;
-            font-size: 1.05rem;
+            font-size: 1.1rem;
             font-weight: bold;
         }
 
@@ -570,18 +528,16 @@
 
         .infobox-image-cell img {
             max-width: 100%;
-            max-height: 220px;
+            max-height: 200px;
             border: 1px solid var(--border-color);
-            border-radius: 6px;
+            border-radius: 4px;
             object-fit: contain;
-            display: block;
-            margin: 0 auto;
         }
 
         .infobox-label {
             background: rgba(255,255,255,0.08);
             font-weight: bold;
-            width: 38%;
+            width: 35%;
             text-align: left !important;
         }
 
@@ -597,20 +553,19 @@
         .gallery-title { font-size: 1.3rem; font-weight: bold; margin-bottom: 12px; }
         .gallery-tabs { 
             display: flex; 
-            gap: 10px; 
+            gap: 15px; 
             border-bottom: 2px solid var(--border-color); 
             margin-bottom: 15px; 
             position: relative;
-            flex-wrap: wrap;
         }
 
         .gallery-tab-btn {
             background: none; 
             border: none;
             color: var(--text-color);
-            font-size: 0.95rem; 
+            font-size: 1rem; 
             font-weight: bold;
-            padding: 8px 10px; 
+            padding: 8px 12px; 
             cursor: pointer; 
             opacity: 0.6;
             position: relative;
@@ -626,8 +581,8 @@
 
         .gallery-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-            gap: 12px;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 15px;
         }
 
         .gallery-card {
@@ -641,7 +596,7 @@
 
         .gallery-card img { 
             width: 100%; 
-            height: 150px; 
+            height: 160px; 
             object-fit: contain; 
             background: rgba(0, 0, 0, 0.4);
         }
@@ -655,7 +610,6 @@
             padding: 16px;
             background: rgba(12, 14, 20, 0.65);
             max-width: 520px;
-            width: 100%;
         }
 
         .loadout-tabs {
@@ -696,13 +650,13 @@
         .loadout-units-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 8px;
-            margin-bottom: 12px;
+            gap: 10px;
+            margin-bottom: 14px;
         }
 
         .loadout-unit-slot {
             aspect-ratio: 16 / 10;
-            border-radius: 10px;
+            border-radius: 12px;
             border: 2px solid #2589ff;
             background: rgba(15, 25, 45, 0.7);
             overflow: hidden;
@@ -728,12 +682,12 @@
         .loadout-bases-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 10px;
+            gap: 12px;
         }
 
         .loadout-base-slot {
             aspect-ratio: 1 / 1.05;
-            border-radius: 10px;
+            border-radius: 12px;
             border: 2px solid #2589ff;
             background: rgba(15, 25, 45, 0.7);
             overflow: hidden;
@@ -836,8 +790,6 @@
             cursor: pointer;
             user-select: none;
             transition: opacity 0.2s;
-            word-break: keep-all;
-            overflow-wrap: anywhere;
         }
         .wiki-heading-1 { font-size: 1.4rem; border-bottom: 1px solid var(--border-color); padding-bottom: 5px; margin: 15px 0 10px 0; }
         .wiki-heading-2 { font-size: 1.15rem; border-bottom: 1px dashed var(--border-color); padding-bottom: 3px; margin: 12px 0 8px 0; }
@@ -864,7 +816,7 @@
 
         .btn-sm-danger {
             background: none; border: 1px solid #ff4d4d; color: #ff4d4d;
-            border-radius: 4px; width: 32px; height: 38px; cursor: pointer; font-weight: bold; flex-shrink: 0;
+            border-radius: 4px; width: 32px; height: 38px; cursor: pointer; font-weight: bold;
         }
 
         .btn-add-row {
@@ -895,7 +847,6 @@
 
         .comment-input-box input {
             flex: 1;
-            min-width: 0;
             padding: 10px;
             border: 1px solid var(--border-color);
             border-radius: 6px;
@@ -917,7 +868,6 @@
             display: flex;
             justify-content: space-between;
             align-items: flex-start;
-            gap: 8px;
         }
 
         .comment-meta {
@@ -935,8 +885,7 @@
         .comment-content {
             font-size: 0.95rem;
             line-height: 1.4;
-            word-break: keep-all;
-            overflow-wrap: anywhere;
+            word-break: break-all;
         }
 
         .comment-del-btn {
@@ -947,7 +896,6 @@
             font-size: 0.85rem;
             padding: 2px 6px;
             opacity: 0.8;
-            flex-shrink: 0;
         }
         .comment-del-btn:hover { opacity: 1; text-decoration: underline; }
 
@@ -1094,40 +1042,90 @@
         }
         .btn-modal-close:hover { background: var(--accent-color); }
 
+        /* ===== 폰 전용 UI 위치·크기·터치 보정 ===== */
         @media (max-width: 768px) {
-            #sidebar { position: fixed; top: 0; bottom: 0; left: 0; width: 260px; transform: translateX(-100%); }
+            body {
+                height: 100dvh;
+                overflow-x: hidden;
+            }
+            #sidebar {
+                position: fixed;
+                top: 0; bottom: 0; left: 0;
+                width: min(82vw, 280px);
+                transform: translateX(-100%);
+                z-index: 40;
+                pointer-events: auto;
+            }
             #sidebar.open { transform: translateX(0); }
-            #mobile-top-bar { display: flex; }
-            #main-content { padding: 10px 12px 20px 12px; }
+            #sidebar-overlay { z-index: 30; }
+
+            #mobile-top-bar {
+                display: flex;
+                position: sticky;
+                top: 0;
+                z-index: 25;
+                margin-bottom: 12px;
+                padding: 10px 12px;
+                background: rgba(15, 15, 20, 0.92);
+            }
+            #sidebar-toggle {
+                min-width: 42px;
+                min-height: 42px;
+                touch-action: manipulation;
+            }
+            #main-content {
+                padding: 10px 12px 24px 12px;
+                overflow-x: hidden;
+                min-width: 0;
+            }
+
+            .home-mode, #home-mode {
+                min-height: calc(100dvh - 96px);
+                padding: 12px 4px 16px 4px;
+                justify-content: flex-start;
+            }
+            .home-hero-card {
+                padding: 24px 18px;
+                gap: 12px;
+            }
+            .home-logo { max-width: 240px; }
+            .home-welcome-text { font-size: 1.15rem; }
+            .home-bottom-bar {
+                position: static;
+                width: 100%;
+                justify-content: space-between;
+                margin-top: 8px;
+            }
 
             .doc-card {
                 padding: 14px;
                 padding-bottom: 16px;
+                min-height: auto;
             }
-
-            .doc-header-bar {
-                flex-direction: column;
-                gap: 8px;
-                padding-bottom: 10px;
-            }
-
-            .doc-view-title {
-                font-size: 1.55rem;
-            }
-
             .doc-author-badge {
+                position: static;
+                display: block;
                 width: 100%;
-                max-width: none;
                 text-align: left;
                 font-size: 0.78rem;
+                margin-bottom: 10px;
+                pointer-events: none;
             }
-
+            .doc-view-title {
+                font-size: 1.45rem;
+                line-height: 1.3;
+                padding-right: 0;
+                padding-bottom: 10px;
+                word-break: keep-all;
+                overflow-wrap: anywhere;
+            }
             .doc-bottom-bar {
                 position: static;
+                width: 100%;
+                justify-content: space-between;
                 margin-top: 18px;
                 padding-top: 12px;
-                border-top: 1px solid rgba(255, 255, 255, 0.1);
-                justify-content: space-between;
+                border-top: 1px solid rgba(255, 255, 255, 0.12);
             }
 
             .wiki-layout {
@@ -1135,26 +1133,46 @@
                 gap: 14px;
                 margin-top: 12px;
             }
-
             .wiki-sidebar-right {
                 width: 100%;
                 position: static;
             }
-
             .infobox-label {
-                width: 42%;
-                font-size: 0.85rem;
+                width: 40%;
+                font-size: 0.84rem;
+                word-break: keep-all;
             }
-
             .infobox-table td, .infobox-table th {
                 padding: 8px;
-                font-size: 0.88rem;
+                font-size: 0.86rem;
+                word-break: keep-all;
+                overflow-wrap: anywhere;
             }
 
-            .home-hero-card { padding: 28px 20px; }
-            .home-welcome-text { font-size: 1.15rem; }
-            .home-bottom-bar { right: 12px; bottom: 12px; }
+            .gallery-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 10px;
+            }
+            .wiki-loadout-container {
+                max-width: 100%;
+                padding: 12px;
+            }
+            .loadout-units-grid { gap: 6px; }
+            .loadout-bases-grid { gap: 8px; }
+
+            .toolbar button {
+                padding: 7px 9px;
+                font-size: 0.8rem;
+                min-height: 36px;
+            }
+            textarea#doc-content { min-height: 260px; font-size: 0.9rem; }
             .infobox-row-edit { flex-wrap: wrap; }
+            .controls .btn, .btn, .settings-btn {
+                min-height: 42px;
+                touch-action: manipulation;
+            }
+            .comment-input-box { gap: 8px; }
+            .comment-input-box .btn { width: auto !important; flex-shrink: 0; }
         }
     </style>
 </head>
@@ -1164,7 +1182,7 @@
 
     <div id="sidebar">
         <div class="sidebar-header">
-            <img id="sidebar-logo-img" src="[https://i.ibb.co/1GwgVhKc/logo.png](https://i.ibb.co/1GwgVhKc/logo.png)" alt="Perpetuity Wiki Logo" class="sidebar-logo">
+            <img id="sidebar-logo-img" src="https://i.ibb.co/1GwgVhKc/logo.png" alt="Perpetuity Wiki Logo" class="sidebar-logo">
             <h1>Perpetuity Wiki</h1>
         </div>
 
@@ -1209,7 +1227,7 @@
         <!-- 초기 메인 화면 -->
         <div id="home-mode">
             <div class="home-hero-card">
-                <img id="home-logo-img" src="[https://i.ibb.co/1GwgVhKc/logo.png](https://i.ibb.co/1GwgVhKc/logo.png)" alt="Perpetuity Wiki" class="home-logo">
+                <img id="home-logo-img" src="https://i.ibb.co/1GwgVhKc/logo.png" alt="Perpetuity Wiki" class="home-logo">
                 <div id="home-welcome-text" class="home-welcome-text">환영합니다 방문자님!</div>
                 <div id="home-sub-text" class="home-sub-text">왼쪽 목록에서 문서를 선택하거나 새 문서를 만들어보세요.</div>
             </div>
@@ -1223,13 +1241,9 @@
         <!-- 보기 모드 -->
         <div id="view-mode" class="editor-container" style="display: none;">
             <div id="doc-card" class="doc-card">
-                <div class="doc-header-bar">
-                    <div class="doc-title-group">
-                        <div id="parent-path" class="parent-path" style="display:none;" onclick="openParentDoc()"></div>
-                        <h2 id="view-title" class="doc-view-title"></h2>
-                    </div>
-                    <div id="doc-author" class="doc-author-badge">작성자: -</div>
-                </div>
+                <div id="doc-author" class="doc-author-badge">작성자: -</div>
+                <div id="parent-path" class="parent-path" style="display:none;" onclick="openParentDoc()"></div>
+                <h2 id="view-title" class="doc-view-title"></h2>
                 
                 <div class="wiki-layout">
                     <div class="wiki-content-area" id="wikiContentArea">
@@ -1304,7 +1318,7 @@
                 • <strong>대사창:</strong> <code>> 대사 내용</code><br>
                 • <strong>📊 스펙 표 작성 예시:</strong><br>
                 <code>[표: 무기이름]</code><br>
-                <code>| [https://이미지주소.png](https://이미지주소.png) |</code><br>
+                <code>| https://이미지주소.png |</code><br>
                 <code>| 아이템 설명문 |</code><br>
                 <code>| 말 그대로 설명 |</code><br>
                 <code>| 대미지 | 효과 |</code><br>
@@ -1312,7 +1326,7 @@
                 <code>[표끝]</code><br>
                 • <strong>🖼️ 갤러리 작성 예시:</strong><br>
                 <code>[갤러리: 탭이름]</code><br>
-                <code>| [https://이미지주소.png](https://이미지주소.png) | 이미지 설명 문구 |</code><br>
+                <code>| https://이미지주소.png | 이미지 설명 문구 |</code><br>
                 <code>[갤러리끝]</code><br>
                 • <strong>🎴 로드아웃 작성 예시:</strong><br>
                 <code>[로드아웃]</code><br>
@@ -1416,16 +1430,16 @@
                             <div style="height:80px; background:var(--bg-color); display:flex; align-items:center; justify-content:center; font-size:1.5rem;">🚫</div>
                             <div class="bg-card-title">단색 배경 (Solid)</div>
                         </div>
-                        <div class="bg-card" onclick="applyBackgroundImage('[https://i.ibb.co/sv079v5R/space.png](https://i.ibb.co/sv079v5R/space.png)')">
-                            <img src="[https://i.ibb.co/sv079v5R/space.png](https://i.ibb.co/sv079v5R/space.png)" alt="배경 1 (Space)">
+                        <div class="bg-card" onclick="applyBackgroundImage('https://i.ibb.co/sv079v5R/space.png')">
+                            <img src="https://i.ibb.co/sv079v5R/space.png" alt="배경 1 (Space)">
                             <div class="bg-card-title">배경 1 (Space)</div>
                         </div>
-                        <div class="bg-card" onclick="applyBackgroundImage('[https://i.ibb.co/BVyxX8Fc/winter.png](https://i.ibb.co/BVyxX8Fc/winter.png)')">
-                            <img src="[https://i.ibb.co/BVyxX8Fc/winter.png](https://i.ibb.co/BVyxX8Fc/winter.png)" alt="배경 2 (Winter)">
+                        <div class="bg-card" onclick="applyBackgroundImage('https://i.ibb.co/BVyxX8Fc/winter.png')">
+                            <img src="https://i.ibb.co/BVyxX8Fc/winter.png" alt="배경 2 (Winter)">
                             <div class="bg-card-title">배경 2 (Winter)</div>
                         </div>
-                        <div class="bg-card" onclick="applyBackgroundImage('[https://i.ibb.co/RGrcCLgK/wave.png](https://i.ibb.co/RGrcCLgK/wave.png)')">
-                            <img src="[https://i.ibb.co/RGrcCLgK/wave.png](https://i.ibb.co/RGrcCLgK/wave.png)" alt="배경 3 (물결)">
+                        <div class="bg-card" onclick="applyBackgroundImage('https://i.ibb.co/RGrcCLgK/wave.png')">
+                            <img src="https://i.ibb.co/RGrcCLgK/wave.png" alt="배경 3 (물결)">
                             <div class="bg-card-title">배경 3 (물결)</div>
                         </div>
                     </div>
@@ -1440,8 +1454,8 @@
     </div>
 
     <script type="module">
-        import { initializeApp } from "[https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js](https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js)";
-        import { getDatabase, ref, set, remove, onValue, push } from "[https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js](https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js)";
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getDatabase, ref, set, remove, onValue, push } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
         import { 
             getAuth, 
             createUserWithEmailAndPassword, 
@@ -1452,14 +1466,14 @@
             deleteUser, 
             EmailAuthProvider, 
             reauthenticateWithCredential 
-        } from "[https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js](https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js)";
+        } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
 
-        const PERPETUITY_LOGO_URL = "[https://i.ibb.co/1GwgVhKc/logo.png](https://i.ibb.co/1GwgVhKc/logo.png)";
+        const PERPETUITY_LOGO_URL = "https://i.ibb.co/1GwgVhKc/logo.png";
 
         const firebaseConfig = {
             apiKey: "AIzaSyCkfqE1nCfAaUiv2jjGBXSbBZgE2ix1PmY",
             authDomain: "trustedwiki-c1d20.firebaseapp.com",
-            databaseURL: "[https://trustedwiki-c1d20-default-rtdb.firebaseio.com](https://trustedwiki-c1d20-default-rtdb.firebaseio.com)",
+            databaseURL: "https://trustedwiki-c1d20-default-rtdb.firebaseio.com",
             projectId: "trustedwiki-c1d20",
             storageBucket: "trustedwiki-c1d20.firebasestorage.app",
             messagingSenderId: "359997282769",
@@ -1722,18 +1736,18 @@
         };
 
         window.insertSpecTableTemplate = function() {
-            const template = `\n[표: 무기이름]\n| [https://via.placeholder.com/300x200](https://via.placeholder.com/300x200) |\n| 아이템 설명문 |\n| 말 그대로 설명 |\n| 대미지 | 효과 |\n| 25 | X |\n[표끝]\n`;
+            const template = `\n[표: 무기이름]\n| https://via.placeholder.com/300x200 |\n| 아이템 설명문 |\n| 말 그대로 설명 |\n| 대미지 | 효과 |\n| 25 | X |\n[표끝]\n`;
             insertFormat(template, '');
         };
 
         window.insertGalleryTemplate = function() {
-            const template = `\n[갤러리: Mortis]\n| [https://via.placeholder.com/200](https://via.placeholder.com/200) | 이미지 설명 1 |\n| [https://via.placeholder.com/200](https://via.placeholder.com/200) | 이미지 설명 2 |\n[갤러리끝]\n`;
+            const template = `\n[갤러리: Mortis]\n| https://via.placeholder.com/200 | 이미지 설명 1 |\n| https://via.placeholder.com/200 | 이미지 설명 2 |\n[갤러리끝]\n`;
             insertFormat(template, '');
         };
 
         window.insertLoadoutTemplate = function() {
-            const placeholder = '[https://via.placeholder.com/120x80](https://via.placeholder.com/120x80)';
-            const basePlaceholder = '[https://via.placeholder.com/220x220](https://via.placeholder.com/220x220)';
+            const placeholder = 'https://via.placeholder.com/120x80';
+            const basePlaceholder = 'https://via.placeholder.com/220x220';
             const template = `\n[로드아웃]\n[덱: 1 Star | 1 Star (Gachaless)]\n유닛: ${placeholder}, ${placeholder}, ${placeholder}, ${placeholder}, ${placeholder}, ${placeholder}, ${placeholder}, ${placeholder}\n베이스: ${basePlaceholder}, ${basePlaceholder}\n\n[덱: 3 Stars | 3 Stars]\n유닛: ${placeholder}, ${placeholder}, ${placeholder}, ${placeholder}, ${placeholder}, ${placeholder}, ${placeholder}, ${placeholder}\n베이스: ${basePlaceholder}, ${basePlaceholder}\n[로드아웃끝]\n`;
             insertFormat(template, '');
         };
@@ -1912,7 +1926,7 @@
                 const parentDoc = documents.find(d => d.id === doc.parentId);
                 if (parentDoc) {
                     pathEl.innerText = `상위 문서: ${parentDoc.title}`;
-                    pathEl.style.display = 'inline-block';
+                    pathEl.style.display = 'block';
                 }
             } else {
                 pathEl.style.display = 'none';
@@ -2328,7 +2342,7 @@
                         const img = document.createElement('img');
                         img.src = url;
                         img.alt = `유닛 ${i + 1}`;
-                        img.onerror = function() { this.src = '[https://via.placeholder.com/120x80?text=No+Image](https://via.placeholder.com/120x80?text=No+Image)'; };
+                        img.onerror = function() { this.src = 'https://via.placeholder.com/120x80?text=No+Image'; };
                         slot.appendChild(img);
                     } else {
                         const empty = document.createElement('div');
@@ -2347,7 +2361,7 @@
                         const img = document.createElement('img');
                         img.src = url;
                         img.alt = `베이스 ${i + 1}`;
-                        img.onerror = function() { this.src = '[https://via.placeholder.com/220x220?text=No+Base](https://via.placeholder.com/220x220?text=No+Base)'; };
+                        img.onerror = function() { this.src = 'https://via.placeholder.com/220x220?text=No+Base'; };
                         bSlot.appendChild(img);
                     } else {
                         const empty = document.createElement('div');
@@ -2390,7 +2404,7 @@
                 if (cols.length === 1) {
                     const val = cols[0];
                     if (val.startsWith('http://') || val.startsWith('https://')) {
-                        html += `<tr><td colspan="2" class="infobox-image-cell"><img src="${val}" alt="스펙 이미지" onerror="this.src='[https://via.placeholder.com/300x200?text=No+Image](https://via.placeholder.com/300x200?text=No+Image)'"></td></tr>`;
+                        html += `<tr><td colspan="2" class="infobox-image-cell"><img src="${val}" alt="스펙 이미지" onerror="this.src='https://via.placeholder.com/300x200?text=No+Image'"></td></tr>`;
                     } else {
                         html += `<tr><td colspan="2" class="infobox-subhead"><b>${val}</b></td></tr>`;
                     }
@@ -2432,7 +2446,7 @@
                         const card = document.createElement('div');
                         card.className = 'gallery-card';
                         card.innerHTML = `
-                            <img src="${item.url}" alt="갤러리 이미지" onerror="this.src='[https://via.placeholder.com/200?text=No+Image](https://via.placeholder.com/200?text=No+Image)'">
+                            <img src="${item.url}" alt="갤러리 이미지" onerror="this.src='https://via.placeholder.com/200?text=No+Image'">
                             <div class="gallery-card-caption">${item.desc}</div>
                         `;
                         gridDiv.appendChild(card);
